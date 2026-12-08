@@ -1,7 +1,7 @@
 ---
 services:
   database.postgres:
-    image: pgautoupgrade/pgautoupgrade:18-alpine@sha256:5042fd21bd626636baadcd9e3eaf2e4e06e027cac3d38c8622ae1c52f014c806
+    image: pgautoupgrade/pgautoupgrade:18-alpine@sha256:7ce2bce9d3361febd8242de78c3cc6bf2c5051b74f05a46e714c699815f692f1
     container_name: semaphore_postgres
     volumes:
       - /opt/docker/semaphore/db/:/var/lib/postgresql/
