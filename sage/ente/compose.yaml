@@ -45,7 +45,7 @@ services:
       service: x-postgres
 
   web:
-    image: ghcr.io/ente/web@sha256:10fe03d11fdea38b26b81b3009ad92d15b8938cf2020fffe18b0097ecc082021
+    image: ghcr.io/ente/web@sha256:e10c06be14ba58563e9c859931d45239d008f721cb067d545411947dceb753ec
     container_name: ente_web
     # ports:
     #   - 3000:3000 # Photos web app
