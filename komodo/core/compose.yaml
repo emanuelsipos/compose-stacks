@@ -29,7 +29,7 @@ services:
     init: true
 
   mongo:
-    image: mongo:8@sha256:a387ca714af4a646dc05ae2006998315875726f93be45fe83be5f7076b636afa
+    image: mongo:8@sha256:19ff07e5287e53fda5f44b72880109fda006d97f3120f512b10af9ccbf6c2b77
     container_name: mongo
     volumes:
       - /opt/docker/komodo/mongo-data/:/data/db/
