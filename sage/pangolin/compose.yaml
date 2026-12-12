@@ -19,7 +19,7 @@ x-cloudflared-base: &cloudflared-base
 
 services:
   backup-retention:
-    image: fosrl/pangolin:1.27.2@sha256:c239b2f2e84a444f67ff0f61671fe6955308fda8212a2a8009f462f44cd34796
+    image: fosrl/pangolin:1.28.3@sha256:4c584321065bf8b3be177a30592f91e28e088c50ea5b2e3649438c463a13edc3
     container_name: pangolin-backup-retention
     depends_on:
       pangolin:
@@ -201,7 +201,7 @@ services:
       service: x-docker-socket-proxy
 
   gerbil:
-    image: fosrl/gerbil:1.6.0@sha256:420f5210b6d1a6d3035f15c3938b5289fee5aeff51ffdcb9b217838338908885
+    image: fosrl/gerbil:1.6.1@sha256:03f61662b13d711e2c5f54238deaafe898a718d72dcec38cf0041ad4b932d9d2
     container_name: gerbil
     depends_on:
       pangolin:
@@ -241,7 +241,7 @@ services:
       service: x-defaults
 
   pangolin:
-    image: fosrl/pangolin:1.27.2@sha256:c239b2f2e84a444f67ff0f61671fe6955308fda8212a2a8009f462f44cd34796
+    image: fosrl/pangolin:1.28.3@sha256:4c584321065bf8b3be177a30592f91e28e088c50ea5b2e3649438c463a13edc3
     container_name: pangolin
     volumes:
       - /opt/docker/pangolin/:/app/config/
