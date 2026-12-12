@@ -1,7 +1,7 @@
 ---
 services:
   matterbridge:
-    image: luligu/matterbridge:3.11.5@sha256:2cbeb7bdc05b826704133794fd86b6a8bb867b01c9c664aeb9fb7ec759510c57
+    image: luligu/matterbridge:3.11.7@sha256:af4509ae66f3a154759ea2a860d6c0904a03ecca9a7539781d7000ac928b2029
     container_name: matterbridge
     volumes:
       - /opt/docker/matterbridge/Matterbridge/:/root/Matterbridge/
