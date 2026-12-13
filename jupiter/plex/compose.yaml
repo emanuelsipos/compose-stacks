@@ -3,7 +3,7 @@ x-git-updater: &git-updater
   extends:
     file: ../../_common/base.yaml
     service: x-defaults
-  image: alpine/git:v2.56.1@sha256:e4b3f90659bd0bb4f68a3ebbefe976ec5d7b65e9299ec7f11448ecb876b719ec
+  image: alpine/git:v2.56.1@sha256:af4922c521d27bb75cb34e3c88c763134fec1d454a8e1f857a17558f5ea52fb1
   command:
     - "-c"
     - |
@@ -88,7 +88,7 @@ services:
       service: x-defaults
 
   plex-backup-retention:
-    image: alpine/git:v2.56.1@sha256:e4b3f90659bd0bb4f68a3ebbefe976ec5d7b65e9299ec7f11448ecb876b719ec
+    image: alpine/git:v2.56.1@sha256:af4922c521d27bb75cb34e3c88c763134fec1d454a8e1f857a17558f5ea52fb1
     container_name: plex-backup-retention
     volumes:
       - /opt/docker/plex/config/Library/Application Support/Plex Media Server/Plug-in Support/Databases/:/databases/
