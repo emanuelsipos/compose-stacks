@@ -7,7 +7,7 @@ services:
       service: x-byparr
 
   headless-shell:
-    image: chromedp/headless-shell:160.0.8195.19@sha256:d37e2e4618c3c2616e71c17a22df2689c5c22ce526972fb759b60d009251832b
+    image: chromedp/headless-shell:161.0.8212.0@sha256:ca060e1eff9381b0b81280c49a60a609850aafc7037dfcc33093622d31eeccf3
     container_name: headless-shell
     extends:
       file: ../../_common/base.yaml
