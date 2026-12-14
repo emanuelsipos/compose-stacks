@@ -6,6 +6,8 @@ services:
     volumes:
       - /opt/docker/slskd/:/app/
       - /mnt/data3/torrents/music/:/music/
+    environment:
+      SLSKD_NO_CONFIG_WATCH: "false"
     env_file: .env
     ports:
       - '5030:5030'
@@ -15,3 +17,32 @@ services:
     extends:
       file: ../../_common/base.yaml
       service: x-defaults
+
+  slskd-autoban:
+    build:
+      context: ./autoban
+      target: runtime
+    depends_on:
+      slskd:
+        condition: service_healthy
+    volumes:
+      - /opt/docker/slskd/:/app/
+      - /opt/docker/slskd/data/:/app/data/:ro
+    environment:
+      AUTOBAN_APP_DIR: /app
+      AUTOBAN_TERMS_JSON: "${AUTOBAN_TERMS_JSON:-[]}"
+      AUTOBAN_MODE: "${AUTOBAN_MODE:-monitor}"
+    network_mode: none
+    user: "1000:1000"
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+    extends:
+      file: ../../_common/base.yaml
+      service: x-defaults
+    init: true
+    pull_policy: build
+    read_only: true

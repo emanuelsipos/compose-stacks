@@ -1,0 +1,5 @@
+*
+!Dockerfile
+!requirements.txt
+!autoban.py
+!test_autoban.py
