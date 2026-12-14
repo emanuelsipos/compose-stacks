@@ -80,7 +80,7 @@ jobs:
 
       - name: Create Pull Request
         if: env.CHANGES_MADE == 'true'
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
         with:
           commit-message: "Fix Docker Compose files with dclint"
           title: "Fix Docker Compose lint errors"
