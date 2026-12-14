@@ -1,7 +1,7 @@
 ---
 services:
   worker:
-    image: myoung34/github-runner:2.338.2-ubuntu-noble@sha256:23e3a4a1da30de5b462ad0ae13d901288e803a688075c3b9b5bb79b7148c07fa
+    image: myoung34/github-runner:2.339.0-ubuntu-noble@sha256:322c844ab402cb5214d9c021fccf81eab63cb1a5c78c05d11ae826cf5c2cd30e
     environment:
       REPO_URL: https://github.com/example/repo
       RUNNER_NAME_PREFIX: archon-runner
