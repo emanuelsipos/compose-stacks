@@ -56,7 +56,7 @@ services:
     read_only: true
 
   mousehole:
-    image: tmmrtn/mousehole:0.5.0@sha256:2fc02b12362581e60bfd6adba788bda9eda93f8f31ed089581eeabcee4518b0d
+    image: tmmrtn/mousehole:0.6.0@sha256:d0f25e13d63b4fff3319c0ed53f9d5390b4f7d0a693356bee385dfb377b6709d
     container_name: mousehole
     # depends_on:
     #   gluetun:
