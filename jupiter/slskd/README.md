@@ -37,10 +37,15 @@ actions after replay or restart; older restored messages are skipped too.
 Switching from monitor to enforce does not backfill monitored messages.
 
 The application directory must be writable by UID/GID `1000:1000` for atomic
-YAML replacement. The messaging database and its WAL are mounted read-only.
+YAML replacement and SQLite's WAL/shared-memory housekeeping. Even read-only
+SQLite connections may need to recreate `-wal`/`-shm` files after the last writer
+closes. Queries use `mode=ro` and `PRAGMA query_only=ON`; database reads are
+protected at the connection level, not by a read-only filesystem mount. The
+helper therefore has filesystem write access to the data directory as well.
 Existing settings and bans are preserved. State and one mode-0600 original
 configuration backup live in `.autoban/` under the app directory, outside Git.
 Treat that backup as sensitive. Logs omit message text and policy terms.
+SQLite failures include their numeric and symbolic error codes, not exception text.
 
 Compose enables configuration watching; YAML that disables it is rejected in
 enforce mode. Avoid simultaneous manual YAML edits: detected changes are

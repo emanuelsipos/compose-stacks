@@ -242,8 +242,14 @@ def main() -> int:
                 watcher.poll()
                 time.sleep(5)
     except Exception as error:
-        # Parser exceptions can contain configuration secrets; log only the type.
-        emit("error", error_type=type(error).__name__)
+        # Exception text can contain secrets; SQLite codes are safe diagnostics.
+        details = {"error_type": type(error).__name__}
+        if isinstance(error, sqlite3.Error):
+            details.update(
+                sqlite_errorcode=getattr(error, "sqlite_errorcode", None),
+                sqlite_errorname=getattr(error, "sqlite_errorname", None),
+            )
+        emit("error", **details)
         return 1
 
 

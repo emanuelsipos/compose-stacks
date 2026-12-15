@@ -27,7 +27,6 @@ services:
         condition: service_healthy
     volumes:
       - /opt/docker/slskd/:/app/
-      - /opt/docker/slskd/data/:/app/data/:ro
     environment:
       AUTOBAN_APP_DIR: /app
       AUTOBAN_TERMS_JSON: "${AUTOBAN_TERMS_JSON:-[]}"

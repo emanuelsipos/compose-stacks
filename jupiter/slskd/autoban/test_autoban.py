@@ -1,4 +1,4 @@
-from contextlib import redirect_stdout
+from contextlib import nullcontext, redirect_stdout
 from datetime import datetime, timedelta, timezone
 import io
 import json
@@ -251,6 +251,68 @@ class WatcherTests(unittest.TestCase):
         rows = self.watcher().read_messages()
         self.assertEqual(rows[0][0], "wal-user")
         self.assertEqual([path.read_bytes() for path in files], before)
+
+    def test_wal_cleanup_and_recreation_do_not_interrupt_polling(self):
+        self.insert("historical-user", offset=-1)
+        watcher = self.watcher()
+        watcher.poll(NOW)
+        self.db.close()
+        database = self.app / "data/messaging.db"
+        data = database.parent
+        for cycle in range(2):
+            self.assertFalse(Path(str(database) + "-wal").exists())
+            self.assertFalse(Path(str(database) + "-shm").exists())
+            data.chmod(0o555)
+            try:
+                with self.assertRaises(sqlite3.OperationalError):
+                    watcher.read_messages()
+            finally:
+                data.chmod(0o700)
+            before = database.read_bytes()
+            watcher.poll(NOW + timedelta(seconds=cycle + 1))
+            self.assertEqual(database.read_bytes(), before)
+            self.db = sqlite3.connect(database)
+            self.insert(f"new-user-{cycle}", offset=cycle + 1)
+            self.assertTrue(Path(str(database) + "-wal").exists())
+            watcher.poll(NOW + timedelta(seconds=cycle + 2))
+            self.db.close()
+        self.assertEqual(self.members(), ["existing-user", "new-user-0", "new-user-1"])
+        self.assertEqual(sum(event["event"] == "baseline" for event in self.events()), 1)
+
+    def test_production_connection_rejects_database_writes(self):
+        connect = sqlite3.connect
+        connections = []
+
+        def capture(*args, **kwargs):
+            connection = connect(*args, **kwargs)
+            connections.append(connection)
+            return connection
+
+        try:
+            with mock.patch("autoban.sqlite3.connect", side_effect=capture), mock.patch("autoban.contextlib.closing", side_effect=nullcontext):
+                self.watcher().read_messages()
+            connection = connections[0]
+            self.assertEqual(connection.execute("PRAGMA query_only").fetchone()[0], 1)
+            with self.assertRaises(sqlite3.OperationalError):
+                connection.execute("DELETE FROM PrivateMessages")
+            connection.execute("PRAGMA query_only=OFF")
+            with self.assertRaises(sqlite3.OperationalError):
+                connection.execute("DELETE FROM PrivateMessages")
+        finally:
+            for connection in connections:
+                connection.close()
+
+    def test_sqlite_errors_log_codes_not_exception_text(self):
+        error = sqlite3.OperationalError("example-private-value")
+        error.sqlite_errorcode = sqlite3.SQLITE_CANTOPEN
+        error.sqlite_errorname = "SQLITE_CANTOPEN"
+        with mock.patch.dict(os.environ, {"AUTOBAN_APP_DIR": str(self.app), "AUTOBAN_TERMS_JSON": '["blockedword"]'}), mock.patch.object(autoban.Watcher, "read_messages", side_effect=error):
+            self.assertEqual(autoban.main(), 1)
+        self.assertNotIn("example-private-value", self.output.getvalue())
+        self.assertEqual(self.events()[-1], {
+            "event": "error", "error_type": "OperationalError",
+            "sqlite_errorcode": sqlite3.SQLITE_CANTOPEN, "sqlite_errorname": "SQLITE_CANTOPEN",
+        })
 
     def test_parser_errors_do_not_log_configuration_content(self):
         self.config.write_text("soulseek: {password: example-private-value\n")
