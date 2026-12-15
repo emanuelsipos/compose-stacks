@@ -14,7 +14,7 @@ services:
       service: x-postgres
 
   qui:
-    image: ghcr.io/autobrr/qui:v1.36.1@sha256:83399374ea680d2c2790b4552c2a2c732837611710bcb5e4f7b63d79cfcae416
+    image: ghcr.io/autobrr/qui:v1.38.0@sha256:d982e001610d0f9ba71e77b3b60e609fa249273e4bb60dcc61711c4ecf9c392e
     container_name: qui
     depends_on:
       postgresql:
