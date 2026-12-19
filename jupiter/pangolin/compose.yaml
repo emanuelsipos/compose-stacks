@@ -1,7 +1,7 @@
 ---
 services:
   backup-retention:
-    image: fosrl/pangolin:1.28.3@sha256:4c584321065bf8b3be177a30592f91e28e088c50ea5b2e3649438c463a13edc3
+    image: fosrl/pangolin:1.29.0@sha256:d0be3489c238a5c346581a2d63b8576f94747d3ffea6f50622b8243c41d0fd03
     container_name: pangolin-backup-retention
     depends_on:
       pangolin:
@@ -88,7 +88,7 @@ services:
       - /tmp:size=1m,mode=1777
 
   pangolin:
-    image: fosrl/pangolin:1.28.3@sha256:4c584321065bf8b3be177a30592f91e28e088c50ea5b2e3649438c463a13edc3
+    image: fosrl/pangolin:1.29.0@sha256:d0be3489c238a5c346581a2d63b8576f94747d3ffea6f50622b8243c41d0fd03
     container_name: pangolin
     volumes:
       - /opt/docker/pangolin/:/app/config/
