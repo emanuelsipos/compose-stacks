@@ -58,7 +58,7 @@ services:
       service: x-defaults
 
   service.ttrss:
-    image: wangqiru/ttrss:nightly@sha256:c0f30e92c44203f1d289619058313f9e54d980264506a800d7b6905c8e4ee5c2
+    image: wangqiru/ttrss:nightly@sha256:bfc63ab9f67fd60cd202efd88e594b8691464460c5122d1be61a09f210430d74
     container_name: ttrss
     depends_on:
       database.postgres:
