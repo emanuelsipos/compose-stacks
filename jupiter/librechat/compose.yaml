@@ -98,7 +98,7 @@ services:
       service: x-defaults
 
   rag-api:
-    image: ghcr.io/danny-avila/librechat-rag-api-dev-lite:latest@sha256:c9d23bc3ae380676d6c502e4a8357b55b6fb10f17d580c165084982e68f5d040
+    image: ghcr.io/danny-avila/librechat-rag-api-dev-lite:latest@sha256:01d8aeea6625b7cd6975d16718f0fc78cf2e95e56958638eaadb40dddc1660c7
     container_name: LibreChat_rag-api
     depends_on:
       - vectordb
