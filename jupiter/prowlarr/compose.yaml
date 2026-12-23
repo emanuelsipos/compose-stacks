@@ -7,7 +7,7 @@ services:
       service: x-byparr
 
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:3.0.2-develop@sha256:e5e7d040158a11e75e15ed60ff80ffecb2edd611a4bbe856187a22dddeb70564
+    image: lscr.io/linuxserver/prowlarr:3.2.1-develop@sha256:cd3767f6cae661fe37afca3d9b803b72a1eecd202dcd7186f4c0069fb578266a
     container_name: prowlarr
     volumes:
       - /opt/docker/prowlarr/:/config
