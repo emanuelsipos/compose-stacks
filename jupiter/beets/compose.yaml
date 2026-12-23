@@ -1,7 +1,7 @@
 ---
 services:
   beets:
-    image: lscr.io/linuxserver/beets:2.14.1@sha256:eda7a1a41db7249c777c0972f783abf6446a42e26f2916a413cf4ae8baf9dabf
+    image: lscr.io/linuxserver/beets:2.15.0@sha256:83cc57e302570cfb5d4ec88172e9b1d92f8b4972ef22ed2ef3b1ba540e710363
     container_name: beets
     volumes:
       - /opt/docker/beets/:/config/
