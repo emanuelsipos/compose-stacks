@@ -1,7 +1,7 @@
 ---
 services:
   kavita:
-    image: lscr.io/linuxserver/kavita:0.9.1@sha256:f30b05e51a96416742f4e731fdd073796f26a6331969b7bc19fc58ed793aecb0
+    image: lscr.io/linuxserver/kavita:0.9.2@sha256:c2850420c2a3ae627ba50f69cc44ba83838bce687f65c882497aba54f460bbc6
     container_name: kavita
     volumes:
       - /opt/docker/kavita/:/config/
