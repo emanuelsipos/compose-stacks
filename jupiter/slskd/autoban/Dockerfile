@@ -13,3 +13,4 @@ COPY --chmod=0444 test_autoban.py ./
 RUN ["python", "-m", "unittest", "-v"]
 
 FROM base AS runtime
+USER 1000:1000

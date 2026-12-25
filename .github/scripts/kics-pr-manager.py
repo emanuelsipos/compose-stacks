@@ -447,6 +447,9 @@ def process_finding(
     if not finding["v3_supported"]:
         print("  -> skip: missing search key or actual value for semantic review")
         return "unsupported"
+    if Path(file_name).suffix not in {".yaml", ".yml"}:
+        print("  -> skip: unsupported target; semantic suppression requires .yaml or .yml")
+        return "unsupported"
 
     # ---- 1. Already excluded on disk? --------------------------------
     fingerprint_hit = fingerprint_match_on_disk(finding)

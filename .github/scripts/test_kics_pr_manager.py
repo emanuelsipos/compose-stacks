@@ -199,6 +199,76 @@ class KicsPRManagerTests(unittest.TestCase):
         self.assertEqual(result, "unsupported")
         create.assert_not_called()
 
+    def test_unsupported_targets_rejected_before_lookups_or_mutations(self):
+        for file_name in ("stack/Dockerfile", "stack/Dockerfile.dev", "stack/config.json"):
+            for dry_run in (False, True):
+                with self.subTest(file_name=file_name, dry_run=dry_run):
+                    item = dict(finding(), file_name=file_name)
+                    budget = [1]
+                    with (
+                        mock.patch.multiple(
+                            kics_pr_manager,
+                            fingerprint_match_on_disk=mock.DEFAULT,
+                            find_pr=mock.DEFAULT,
+                            apply_exclude_file=mock.DEFAULT,
+                            open_pr=mock.DEFAULT,
+                        ) as operations,
+                        mock.patch.object(
+                            Path, "write_text", side_effect=AssertionError("disk write")
+                        ),
+                        mock.patch.object(
+                            kics_pr_manager.subprocess, "run",
+                            side_effect=AssertionError("git command"),
+                        ),
+                        mock.patch.object(
+                            kics_pr_manager, "urlopen",
+                            side_effect=AssertionError("network request"),
+                        ),
+                        mock.patch("sys.stdout", new_callable=io.StringIO) as output,
+                    ):
+                        result = kics_pr_manager.process_finding(
+                            item, {}, "token", "owner/repo", "main", dry_run,
+                            "main", set(), budget,
+                        )
+
+                    self.assertEqual(result, "unsupported")
+                    self.assertIn("unsupported target", output.getvalue())
+                    self.assertEqual(budget, [1])
+                    for operation in operations.values():
+                        operation.assert_not_called()
+
+    def test_main_reports_unsupported_target_and_exits_nonzero(self):
+        with (
+            mock.patch("sys.argv", [
+                str(SCRIPT), "--kics", "results.json", "--repo", "owner/repo",
+                "--token", "token", "--dry-run",
+            ]),
+            mock.patch.object(
+                kics_pr_manager, "load_findings",
+                return_value=[dict(finding(), file_name="stack/Dockerfile")],
+            ),
+            mock.patch.object(kics_pr_manager, "ensure_label"),
+            mock.patch.object(kics_pr_manager, "prefetch_all_kics_prs", return_value={}),
+            mock.patch.object(kics_pr_manager, "current_branch", return_value="main"),
+            mock.patch.object(
+                Path, "write_text", side_effect=AssertionError("disk write")
+            ),
+            mock.patch.object(
+                kics_pr_manager.subprocess, "run",
+                side_effect=AssertionError("git command"),
+            ),
+            mock.patch.object(
+                kics_pr_manager, "urlopen", side_effect=AssertionError("network request")
+            ),
+            mock.patch("sys.stdout", new_callable=io.StringIO) as output,
+        ):
+            with self.assertRaises(SystemExit) as raised:
+                kics_pr_manager.main()
+
+        self.assertNotEqual(raised.exception.code, 0)
+        self.assertIn("could not receive semantic suppression PRs", str(raised.exception))
+        self.assertRegex(output.getvalue(), r"unsupported\s+: 1\b")
+
     def test_load_findings_rejects_non_string_semantic_fields(self):
         for field, value in (
             ("search_key", None),
@@ -294,20 +364,38 @@ class KicsPRManagerTests(unittest.TestCase):
         open_pr.assert_not_called()
 
     def test_dry_run_respects_pr_budget(self):
-        item = finding()
-        with (
-            mock.patch.object(kics_pr_manager, "excl_path", return_value=Path("missing")),
-            mock.patch.object(kics_pr_manager, "fingerprint_match_on_disk", return_value=""),
-        ):
-            exhausted = kics_pr_manager.process_finding(
-                item, {}, "token", "owner/repo", "main", True, "main", set(), [0]
-            )
-            available = kics_pr_manager.process_finding(
-                item, {}, "token", "owner/repo", "main", True, "main", set(), [1]
-            )
+        for file_name in ("stack/compose.yaml", "stack/compose.yml"):
+            with self.subTest(file_name=file_name):
+                item = dict(finding(), file_name=file_name)
+                with (
+                    mock.patch.object(
+                        kics_pr_manager, "excl_path", return_value=Path("missing")
+                    ),
+                    mock.patch.object(
+                        kics_pr_manager, "fingerprint_match_on_disk", return_value=""
+                    ),
+                    mock.patch.object(
+                        kics_pr_manager, "apply_exclude_file"
+                    ) as apply_exclude,
+                    mock.patch.object(
+                        kics_pr_manager.subprocess, "run",
+                        side_effect=AssertionError("git command"),
+                    ),
+                    mock.patch.object(
+                        kics_pr_manager, "urlopen",
+                        side_effect=AssertionError("network request"),
+                    ),
+                ):
+                    exhausted = kics_pr_manager.process_finding(
+                        item, {}, "token", "owner/repo", "main", True, "main", set(), [0]
+                    )
+                    available = kics_pr_manager.process_finding(
+                        item, {}, "token", "owner/repo", "main", True, "main", set(), [1]
+                    )
 
-        self.assertEqual(exhausted, "rate-limited")
-        self.assertEqual(available, "would-open")
+                self.assertEqual(exhausted, "rate-limited")
+                self.assertEqual(available, "would-open")
+                apply_exclude.assert_not_called()
 
     def test_pr_limit_is_bounded_positive_integer(self):
         self.assertEqual(kics_pr_manager.bounded_positive_integer("20"), 20)
