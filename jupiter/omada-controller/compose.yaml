@@ -1,7 +1,7 @@
 ---
 services:
   omada-controller:
-    image: mbentley/omada-controller:6.3.0.112@sha256:ba23396184dd0f0361ab18d0f866cfc293a3774f88af86c82eeb40711de34a21
+    image: mbentley/omada-controller:6.4.0.53@sha256:94fbc92d763a997f5012e9779fd588368143d78feb558361ce4adc323aad3db1
     container_name: omada-controller
     volumes:
       - /opt/docker/omada/data/:/opt/tplink/EAPController/data/
