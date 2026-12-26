@@ -38,7 +38,7 @@ services:
       service: x-defaults
 
   postgresql:
-    image: pgautoupgrade/pgautoupgrade:18-alpine@sha256:2d289087b20924322e97841d845f03ad7e6df921f736d813f62c7f28e7eee3a1
+    image: pgautoupgrade/pgautoupgrade:19-alpine@sha256:43ecc7ca56936a63386eee055894af8b6b74f4476fa31544443b34885aaddcfc
     container_name: authentik_postgres
     volumes:
       - /opt/docker/authentik/database/:/var/lib/postgresql/
