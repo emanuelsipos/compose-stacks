@@ -17,7 +17,7 @@ services:
       service: x-docker-socket-proxy
 
   fileflows:
-    image: revenz/fileflows:26.10@sha256:76500dc4d3084871a31c6cecb191435895d9306c449f6f66f64cea7bad651135
+    image: revenz/fileflows:26.12@sha256:13f9515294807a7c5bb715ed5dc83040086d97ab9952b0ee04996e9864526d55
     depends_on:
       - docker-socket-proxy
     volumes:
