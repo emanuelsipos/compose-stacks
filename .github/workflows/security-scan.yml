@@ -67,7 +67,15 @@ jobs:
           fetch-depth: 0
 
       - name: Validate KICS exclusions
-        run: python3 .github/scripts/validate-kics-exclusions.py
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            python3 .github/scripts/validate-kics-exclusions.py --base "$BASE_SHA"
+          else
+            python3 .github/scripts/validate-kics-exclusions.py
+          fi
 
       - name: Validate synchronized KICS pins
         run: python3 .github/scripts/security_scan.py verify-kics-pins

@@ -45,6 +45,14 @@ findings. Resolve the duplicate findings before reviewing a suppression.
 CI verifies all four metadata fields, rejects duplicate fingerprints, and
 requires every suppression to refer to an existing Compose file.
 
+On pull requests, unchanged validation errors already present on the trusted
+target commit are reported as warnings. New errors still fail the check. Changes
+to suppression files, security scripts, workflows, KICS configuration, or the
+pre-commit configuration receive strict validation without baseline leniency.
+Pushes, schedules, and manual runs always validate every exclusion strictly.
+Missing baselines and validation failures remain blocking. KICS HIGH/CRITICAL
+findings and image vulnerability checks are not relaxed by this comparison.
+
 ## Adding a suppression
 
 1. Let the weekly "Security Scan" run. Manual dispatches are intentionally
