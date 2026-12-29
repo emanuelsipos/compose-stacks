@@ -1,7 +1,7 @@
 ---
 services:
   addy:
-    image: anonaddy/anonaddy:1.7.5@sha256:422dbf7bb5485cedebcf3b274f5cee1a1a253a67609c1b1ae78cbf3ad079d365
+    image: anonaddy/anonaddy:1.7.5@sha256:8bdb64f1565ec2d78fc184dc23e4962e1bbfd0eeccd2d138952958c53fbd6627
     container_name: addy
     depends_on:
       - db
