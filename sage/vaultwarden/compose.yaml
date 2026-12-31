@@ -1,7 +1,7 @@
 ---
 services:
   postgres:
-    image: pgautoupgrade/pgautoupgrade:19-alpine@sha256:830a3a68b44ea68ed62cf4410a1dfee3f52e24367e57ca5cfe089a0dcfe5e3bf
+    image: pgautoupgrade/pgautoupgrade:19-alpine@sha256:f743ba7859de45a78363215d3f63f362b9d07483c437adc4ac961a3207a6728f
     container_name: vaultwarden_postgres
     volumes:
       - /opt/docker/vaultwarden/postgres-data/:/var/lib/postgresql/
