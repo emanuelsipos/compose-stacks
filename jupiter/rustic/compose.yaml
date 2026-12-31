@@ -1,7 +1,7 @@
 ---
 services:
   rustic:
-    image: ghcr.io/rustic-rs/rustic:v0.12.0@sha256:b357591d911ec72f14a8d9cf1382da4371f3c5829eb2075e23b27f1b6702c59f
+    image: ghcr.io/rustic-rs/rustic:v0.12.1@sha256:17fce05a1e8ba52b801459b97cfe03387b5db43ed9ab8880ec34e364baa26996
     container_name: rustic
     volumes:
       - /opt/docker/rustic/config/:/.config/rustic/:ro
